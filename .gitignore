@@ -1,0 +1,14 @@
+# Personal learning notes, not committed
+LEARNING.md
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# macOS
+.DS_Store
+
+# Rust build output
+engine/target/
+
+# Deploy settings (your tailnet name)
+deploy/.env

@@ -1,0 +1,15 @@
+[package]
+name = "taal-dsp"
+version = "0.1.0"
+edition = "2024"
+description = "TaalLab custom DSP, compiled to WebAssembly and run inside AudioWorklets"
+
+[lib]
+# cdylib = a .wasm file the browser can load; rlib = lets `cargo test` run natively.
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

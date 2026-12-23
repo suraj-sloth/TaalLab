@@ -1,0 +1,29 @@
+{
+  "name": "taallab",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build:dsp": "cargo build --manifest-path ../engine/Cargo.toml --target wasm32-unknown-unknown --release && mkdir -p public/wasm && cp ../engine/target/wasm32-unknown-unknown/release/taal_dsp.wasm public/wasm/",
+    "test:dsp": "cargo test --manifest-path ../engine/Cargo.toml",
+    "predev": "npm run build:dsp",
+    "dev": "vite",
+    "prebuild": "npm run build:dsp",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+    "test": "vitest run",
+    "test:e2e": "node e2e/run.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "svelte": "^5.62.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

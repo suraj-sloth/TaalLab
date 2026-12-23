@@ -1,0 +1,32 @@
+# TaalLab. TAALLAB_HOST comes from .env, e.g. taallab.your-tailnet.ts.net
+# A *.ts.net name gets its certificate from Tailscale automatically.
+{$TAALLAB_HOST} {
+	root * /srv/site
+	encode zstd gzip
+	file_server
+
+	# Built JS/CSS have a hash in their names, so they never change: cache forever.
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	# These keep the same name between builds: always check for a new version.
+	@fresh path / /index.html /wasm/*
+	header @fresh Cache-Control "no-cache"
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		# Only this app may ask for the mic; nothing embedded in it can.
+		Permissions-Policy "microphone=(self), midi=(self)"
+		-Server
+	}
+
+	# Later, if the Rust DSP uses WebAssembly threads (SharedArrayBuffer):
+	# header Cross-Origin-Opener-Policy same-origin
+	# header Cross-Origin-Embedder-Policy require-corp
+
+	# Later, when there is a backend (saved projects, stem separation):
+	# handle /api/* {
+	# 	reverse_proxy api:8080
+	# }
+}

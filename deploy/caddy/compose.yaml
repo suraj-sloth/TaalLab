@@ -1,0 +1,24 @@
+# OPTIONAL upgrade (DECISIONS.md D17): Caddy instead of Tailscale Serve.
+# Use when you need custom headers (COOP/COEP for WASM threads, cache rules) or compression.
+# On the VM: copy this folder to /srv/taallab/caddy, add a .env with TAALLAB_HOST,
+# run `sudo tailscale serve reset` (frees port 443), then `docker compose up -d`.
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      TAALLAB_HOST: ${TAALLAB_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../site:/srv/site:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      # Lets Caddy ask the VM's Tailscale for a real *.ts.net certificate.
+      - /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock
+
+volumes:
+  caddy_data:
+  caddy_config:
