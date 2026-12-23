@@ -170,4 +170,3 @@ These are estimates. Learning stages and real life will shift them.
 - Project file format for save/load (JSON in browser storage first, then a backend).
 - Whether a backend is wanted, and Rust (Axum) vs Go for it.
 - Whether a native desktop build (Tauri + cpal) is ever needed.
-- Whether to run `git init` for this folder (`LEARNING.md` is already in `.gitignore`).

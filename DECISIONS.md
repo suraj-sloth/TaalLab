@@ -149,4 +149,4 @@ Format: **Decision** · *date* · why · alternatives · revisit when.
 ## Working agreements
 
 ### D19. Personal notes stay out of git
-*2026-12-22*. `LEARNING.md` and `.claude/settings.local.json` are gitignored, and so is `deploy/.env`, which holds your tailnet name. The folder isn't a git repo yet; run `git init` when you want one.
+*2026-12-22*. `LEARNING.md` and `.claude/settings.local.json` are gitignored, and so is `deploy/.env`, which holds your tailnet name. Public on GitHub since 2026-12-24 (`TaalLab`); personal notes and network details stay local.
